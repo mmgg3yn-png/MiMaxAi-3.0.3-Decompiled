@@ -7920,7 +7920,7 @@
 
     move-object/from16 v17, p9
 
-    invoke-static/range {v10 .. v17}, Lcom/mimax/ai/Api;->chat(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONArray;DZLcom/mimax/ai/Api$Delta;[Z)Ljava/lang/String;
+    invoke-static/range {v10 .. v17}, Lcom/mimax/ai/FreeLlmRouter;->chat(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONArray;DZLcom/mimax/ai/Api$Delta;[Z)Ljava/lang/String;
 
     move-result-object v0
     :try_end_1
