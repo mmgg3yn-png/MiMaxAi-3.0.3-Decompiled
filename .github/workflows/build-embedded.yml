@@ -1,4 +1,4 @@
-name: Build MiMax Ai with embedded model rotation
+name: Build MiMax Ai FreeLLMAPI gateway client
 
 on:
   workflow_dispatch:
@@ -28,7 +28,7 @@ jobs:
         run: |
           curl -fL --retry 3 -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
 
-      - name: Validate embedded router source
+      - name: Validate FreeLLMAPI gateway client
         run: |
           test -s decoded/smali_classes4/com/mimax/ai/FreeLlmRouter.smali
           grep -q 'FreeLlmRouter;->resolve' decoded/smali_classes4/com/mimax/ai/MainActivity.smali
@@ -44,7 +44,7 @@ jobs:
           keytool -genkeypair -v -keystore mimax-build.keystore \
             -storepass mimax-build-pass -keypass mimax-build-pass \
             -alias mimax -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=MiMax Ai Embedded Router"
+            -dname "CN=MiMax Ai FreeLLMAPI Gateway Client"
           "$BUILD_TOOLS/apksigner" sign --ks mimax-build.keystore \
             --ks-key-alias mimax --ks-pass pass:mimax-build-pass \
             --key-pass pass:mimax-build-pass --out MiMaxAi-3.0.3-FreeLLMAPI.apk app-aligned.apk
@@ -53,6 +53,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MiMaxAi-3.0.3-FreeLLMAPI-embedded
+          name: MiMaxAi-3.0.3-FreeLLMAPI-gateway-client
           path: MiMaxAi-3.0.3-FreeLLMAPI.apk
           retention-days: 14
