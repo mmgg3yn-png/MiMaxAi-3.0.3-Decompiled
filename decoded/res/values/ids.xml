@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <id name="ask_widget_button" />
+    <id name="ask_widget_root" />
+    <id name="ask_widget_subtitle" />
+    <id name="ask_widget_title" />
+    <id name="mm_font" />
+    <id name="search_widget_button" />
+    <id name="search_widget_label" />
+    <id name="search_widget_root" />
+</resources>

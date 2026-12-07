@@ -1,0 +1,15 @@
+version: 3.0.3
+apkFileName: Mi_Max Ai_3.0.3.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 34
+versionInfo:
+  versionCode: 33
+  versionName: 3.0.3
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc

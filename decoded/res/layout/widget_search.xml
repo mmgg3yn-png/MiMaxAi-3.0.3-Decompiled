@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/search_widget_root" android:background="#ff20242b" android:padding="10.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:id="@id/search_widget_label" android:padding="8.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="ابحث في الإنترنت" android:layout_weight="1.0" />
+    <TextView android:textSize="25.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/search_widget_button" android:background="#ff7fa6c9" android:layout_width="42.0dp" android:layout_height="42.0dp" android:text="⌕" />
+</LinearLayout>

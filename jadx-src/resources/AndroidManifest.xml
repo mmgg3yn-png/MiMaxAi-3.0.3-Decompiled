@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="33"
+    android:versionName="3.0.3"
+    android:compileSdkVersion="34"
+    android:compileSdkVersionCodename="14"
+    package="com.mimax.ai"
+    platformBuildVersionCode="34"
+    platformBuildVersionName="14">
+    <uses-sdk
+        android:minSdkVersion="26"
+        android:targetSdkVersion="34"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <queries>
+        <package android:name="com.termux"/>
+    </queries>
+    <application
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:name="com.mimax.ai.MiMaxApplication"
+        android:debuggable="true"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:extractNativeLibs="false"
+        android:usesCleartextTraffic="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:requestLegacyExternalStorage="true">
+        <activity
+            android:name="com.mimax.ai.ExtensionScreenActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.ExtensionManagerActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.ExtensionRecoveryActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.ExtensionDeveloperActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.ExtensionStoreActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.CapabilityActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.LanguagePackActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.LogoBinExtractorActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.ThemeStudioActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.DeveloperStudioActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.ExtensionActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.BackupActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.RemotePcActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.AgentActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.LogoBinActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.BrowserActivity"
+            android:exported="false"/>
+        <activity
+            android:name="com.mimax.ai.TerminalActivity"
+            android:exported="false"/>
+        <receiver
+            android:name="com.mimax.ai.TermuxResultReceiver"
+            android:exported="false"/>
+        <receiver
+            android:name="com.mimax.ai.SearchWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_search_info"/>
+        </receiver>
+        <receiver
+            android:name="com.mimax.ai.AskAiWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ask_ai_info"/>
+        </receiver>
+        <activity
+            android:name="com.mimax.ai.MainActivity"
+            android:exported="true"
+            android:configChanges="screenSize|orientation|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

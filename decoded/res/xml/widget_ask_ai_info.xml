@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:minWidth="160.0dp" android:minHeight="100.0dp" android:updatePeriodMillis="0" android:initialLayout="@layout/widget_ask_ai" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

@@ -1,0 +1,2 @@
+# Add packages supported by Pyodide, one per line.
+# Packages are downloaded from PyPI when the generated app starts.

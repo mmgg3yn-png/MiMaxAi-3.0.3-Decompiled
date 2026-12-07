@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public type="drawable" name="_ic_launcher_background__0_res_0x7f010000" id="0x7f010000" />
+    <public type="drawable" name="ic_launcher_background" id="0x7f010001" />
+    <public type="drawable" name="ic_launcher_foreground" id="0x7f010002" />
+    <public type="drawable" name="ic_launcher_mono" id="0x7f010003" />
+    <public type="id" name="ask_widget_button" id="0x7f020000" />
+    <public type="id" name="ask_widget_root" id="0x7f020001" />
+    <public type="id" name="ask_widget_subtitle" id="0x7f020002" />
+    <public type="id" name="ask_widget_title" id="0x7f020003" />
+    <public type="id" name="mm_font" id="0x7f020004" />
+    <public type="id" name="search_widget_button" id="0x7f020005" />
+    <public type="id" name="search_widget_label" id="0x7f020006" />
+    <public type="id" name="search_widget_root" id="0x7f020007" />
+    <public type="layout" name="widget_ask_ai" id="0x7f030000" />
+    <public type="layout" name="widget_search" id="0x7f030001" />
+    <public type="mipmap" name="ic_launcher" id="0x7f040000" />
+    <public type="mipmap" name="ic_launcher_round" id="0x7f040001" />
+    <public type="string" name="app_name" id="0x7f050000" />
+    <public type="xml" name="widget_ask_ai_info" id="0x7f060000" />
+    <public type="xml" name="widget_search_info" id="0x7f060001" />
+</resources>

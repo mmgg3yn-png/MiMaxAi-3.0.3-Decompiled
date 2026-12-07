@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/ask_widget_root" android:background="#ff20242b" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/ask_widget_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="اسأل Mi_Max Ai" />
+    <TextView android:textSize="11.0sp" android:textColor="#ffb0b8c4" android:id="@id/ask_widget_subtitle" android:paddingTop="3.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="اضغط لبدء سؤال جديد" />
+    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/ask_widget_button" android:background="#ff7fa6c9" android:layout_width="match_parent" android:layout_height="34.0dp" android:layout_marginTop="8.0dp" android:text="اسأل الآن" />
+</LinearLayout>
