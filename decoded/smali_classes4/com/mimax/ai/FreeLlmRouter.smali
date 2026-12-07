@@ -29,6 +29,29 @@
     return-object v0
 .end method
 
+.method public static resolve(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+    const-string v0, "freellmapi"
+    const/4 v1, 0x0
+    invoke-static {v0, v1}, Lcom/mimax/ai/Store;->flag(Ljava/lang/String;Z)Z
+    move-result v0
+    if-eqz v0, :keep_original
+    const-string v0, "freeApiModel"
+    const-string v1, "auto"
+    invoke-static {v0, v1}, Lcom/mimax/ai/Store;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
+    move-result-object v0
+    invoke-virtual {v0}, Ljava/lang/String;->isEmpty()Z
+    move-result v1
+    if-eqz v1, :resolved
+    const-string v0, "auto"
+    :resolved
+    return-object v0
+    :keep_original
+    return-object p0
+.end method
+
 .method public static chat(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONArray;DZLcom/mimax/ai/Api$Delta;[Z)Ljava/lang/String;
     .locals 8
     const-string v0, "freellmapi"
