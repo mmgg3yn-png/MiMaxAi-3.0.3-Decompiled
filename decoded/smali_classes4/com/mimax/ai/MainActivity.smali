@@ -10767,7 +10767,7 @@
 
     .line 1670
     .local v0, "k":Landroid/widget/EditText;
-    const-string v2, "sk-or-\u2026"
+    const-string v2, "OpenRouter key / FreeLLMAPI token"
 
     invoke-virtual {v0, v2}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
@@ -11103,6 +11103,11 @@
     invoke-virtual {p0, v1}, Lcom/mimax/ai/MainActivity;->watcher(Lcom/mimax/ai/MainActivity$Txt;)Landroid/text/TextWatcher;
     move-result-object v1
     invoke-virtual {v0, v1}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    const-string v0, "\u0639\u0646\u062f \u062a\u0641\u0639\u064a\u0644 FreeLLMAPI: \u0623\u062f\u062e\u0644 \u0631\u0627\u0628\u0637 \u0627\u0644\u0628\u0648\u0627\u0628\u0629 \u0648\u0627\u0644\u0631\u0645\u0632 \u0627\u0644\u0645\u0648\u062d\u0651\u062f \u0641\u064a \u062e\u0627\u0646\u0629 \u0627\u0644\u0645\u0641\u062a\u0627\u062d. \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u064a\u0631\u0633\u0644 \u0633\u062c\u0644 \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629 \u0643\u0627\u0645\u0644\u0627\u064b\u060c \u0648\u0627\u0644\u0628\u0648\u0627\u0628\u0629 \u062a\u062a\u0648\u0644\u0649 \u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0648\u0627\u0644\u062d\u0635\u0635. \u064a\u062c\u0628 \u0623\u0646 \u062a\u0643\u0648\u0646 \u0627\u0644\u0628\u0648\u0627\u0628\u0629 \u0645\u0634\u063a\u0651\u0644\u0629 \u0645\u0633\u0628\u0642\u0627\u064b."
+    invoke-virtual {p0, v0}, Lcom/mimax/ai/MainActivity;->note(Ljava/lang/String;)Landroid/widget/TextView;
+    move-result-object v0
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1707
     const-string v3, "\u062d\u0631\u0643\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629 (\u062a\u064f\u0637\u0628\u064e\u0651\u0642 \u0639\u0646\u062f \u0625\u0639\u0627\u062f\u0629 \u0641\u062a\u062d \u0627\u0644\u062a\u0637\u0628\u064a\u0642)"
