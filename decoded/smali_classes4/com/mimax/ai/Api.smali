@@ -143,7 +143,9 @@
 
     new-instance v0, Ljava/net/URL;
 
-    const-string v3, "https://openrouter.ai/api/v1/chat/completions"
+    invoke-static {}, Lcom/mimax/ai/FreeLlmRouter;->endpoint()Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-direct {v0, v3}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
 
