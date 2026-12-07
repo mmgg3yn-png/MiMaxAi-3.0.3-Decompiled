@@ -24,12 +24,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android build tools
-        run: |
-          SDKMANAGER="$(command -v sdkmanager)"
-          yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" "build-tools;35.0.0" "platforms;android-35"
-
       - name: Install Apktool
         run: |
           curl -fL --retry 3 -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
@@ -43,7 +37,9 @@ jobs:
       - name: Build APK
         run: |
           java -jar apktool.jar b decoded -o app-unsigned.apk
-          BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          test -x "$BUILD_TOOLS/zipalign"
           "$BUILD_TOOLS/zipalign" -f -p 4 app-unsigned.apk app-aligned.apk
           keytool -genkeypair -v -keystore mimax-build.keystore \
             -storepass mimax-build-pass -keypass mimax-build-pass \
