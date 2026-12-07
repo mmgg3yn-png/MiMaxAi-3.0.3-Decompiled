@@ -44,14 +44,13 @@ jobs:
           )
           release = json.load(urllib.request.urlopen(req))
           asset = next(a for a in release["assets"] if a["name"].endswith(".zip") and a["name"].startswith("jadx-"))
-          print(asset["browser_download_url"])
           urllib.request.urlretrieve(asset["browser_download_url"], "jadx.zip")
           PY
           unzip -q jadx.zip -d jadx-dist
           chmod +x jadx-dist/bin/jadx
 
       - name: Decompile DEX to Java source
-        run: jadx-dist/bin/jadx --show-bad-code -d jadx-src "Mi_Max Ai_3.0.3.apk"
+        run: jadx-dist/bin/jadx -d jadx-src "Mi_Max Ai_3.0.3.apk"
 
       - name: Package decoded files
         run: zip -qr MiMaxAi-3.0.3-decoded.zip decoded jadx-src
