@@ -1418,7 +1418,7 @@
     invoke-virtual {v0, v1}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
     move-result-object v0
     return-object v0
-.end methodd
+.end method
 
 .method static readAll(Ljava/io/InputStream;)Ljava/lang/String;
     .locals 5
