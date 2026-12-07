@@ -13,7 +13,7 @@ permissions:
 jobs:
   decompile:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,11 +31,30 @@ jobs:
       - name: Check input APK
         run: test -s "Mi_Max Ai_3.0.3.apk"
 
-      - name: Decode APK
+      - name: Decode APK resources and smali
         run: java -jar apktool.jar d -f "Mi_Max Ai_3.0.3.apk" -o decoded
 
+      - name: Install latest JADX
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          req = urllib.request.Request(
+              "https://api.github.com/repos/skylot/jadx/releases/latest",
+              headers={"Accept":"application/vnd.github+json","User-Agent":"MiMaxAi-build"}
+          )
+          release = json.load(urllib.request.urlopen(req))
+          asset = next(a for a in release["assets"] if a["name"].endswith(".zip") and a["name"].startswith("jadx-"))
+          print(asset["browser_download_url"])
+          urllib.request.urlretrieve(asset["browser_download_url"], "jadx.zip")
+          PY
+          unzip -q jadx.zip -d jadx-dist
+          chmod +x jadx-dist/bin/jadx
+
+      - name: Decompile DEX to Java source
+        run: jadx-dist/bin/jadx --show-bad-code -d jadx-src "Mi_Max Ai_3.0.3.apk"
+
       - name: Package decoded files
-        run: zip -qr MiMaxAi-3.0.3-decoded.zip decoded
+        run: zip -qr MiMaxAi-3.0.3-decoded.zip decoded jadx-src
 
       - name: Upload decoded artifact
         uses: actions/upload-artifact@v4
@@ -49,6 +68,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B decompiled-source
-          git add decoded/
-          git commit -m "Publish Apktool decoded source for feature integration"
+          git add decoded/ jadx-src/
+          git commit -m "Publish Apktool and JADX source for feature integration"
           git push --force origin decompiled-source
