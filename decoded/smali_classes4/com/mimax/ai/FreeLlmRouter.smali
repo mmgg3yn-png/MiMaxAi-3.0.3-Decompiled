@@ -66,3 +66,63 @@
     :original
     return-object p0
 .end method
+
+.method public static chat(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONArray;DZLcom/mimax/ai/Api$Delta;[Z)Ljava/lang/String;
+    .locals 12
+    move-object/from16 v0, p0
+    move-object/from16 v1, p1
+    move-object/from16 v2, p2
+    move-wide/from16 v3, p3
+    move/from16 v5, p5
+    move-object/from16 v6, p6
+    move-object/from16 v7, p7
+
+    const-string v8, "freellmapi"
+    const/4 v9, 0x0
+    invoke-static {v8, v9}, Lcom/mimax/ai/Store;->flag(Ljava/lang/String;Z)Z
+    move-result v8
+    if-eqz v8, :direct
+
+    const-string v8, "freeModels"
+    const-string v9, "[]"
+    invoke-static {v8, v9}, Lcom/mimax/ai/Store;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v8
+    new-instance v9, Lorg/json/JSONArray;
+    invoke-direct {v9, v8}, Lorg/json/JSONArray;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v9}, Lorg/json/JSONArray;->length()I
+    move-result v10
+    const/4 v11, 0x2
+    if-lt v10, v11, :direct
+    const/4 v8, 0x0
+
+    :retry
+    if-ge v8, v10, :failed
+    invoke-static {v1}, Lcom/mimax/ai/FreeLlmRouter;->resolve(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    :try_start_router
+    invoke-static/range {v0 .. v7}, Lcom/mimax/ai/Api;->chat(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONArray;DZLcom/mimax/ai/Api$Delta;[Z)Ljava/lang/String;
+    move-result-object v9
+    return-object v9
+    :try_end_router
+    .catch Ljava/lang/Exception; {:try_start_router .. :try_end_router} :catch_router
+
+    :catch_router
+    move-exception v11
+    if-eqz v7, :continue_router
+    const/4 v9, 0x0
+    aget-boolean v9, v7, v9
+    if-eqz v9, :continue_router
+    throw v11
+
+    :continue_router
+    add-int/lit8 v8, v8, 0x1
+    goto :retry
+
+    :failed
+    throw v11
+
+    :direct
+    invoke-static/range {v0 .. v7}, Lcom/mimax/ai/Api;->chat(Ljava/lang/String;Ljava/lang/String;Lorg/json/JSONArray;DZLcom/mimax/ai/Api$Delta;[Z)Ljava/lang/String;
+    move-result-object v9
+    return-object v9
+.end method
