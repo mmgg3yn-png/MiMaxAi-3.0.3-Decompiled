@@ -7894,7 +7894,10 @@
 
     move-result-object v11
 
-    new-instance v0, Lcom/mimax/ai/MainActivity$$ExternalSyntheticLambda90;
+    invoke-static {v11}, Lcom/mimax/ai/FreeLlmRouter;->resolve(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v11
+
+    new-instance v0, Lcom/mimax/ai/MainActivity$ExternalSyntheticLambda90;
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
 
@@ -11051,6 +11054,15 @@
     move-result-object v3
 
     invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    const-string v0, "\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a \u0628\u064a\u0646 \u0627\u0644\u0646\u0645\u0627\u0630\u062c (FreeLLMAPI)"
+    const-string v1, "freellmapi"
+    const/4 v2, 0x0
+    invoke-static {v1, v2}, Lcom/mimax/ai/Store;->flag(Ljava/lang/String;Z)Z
+    move-result v2
+    invoke-virtual {p0, v0, v2, v1}, Lcom/mimax/ai/MainActivity;->toggle(Ljava/lang/String;ZLjava/lang/String;)Landroid/view/View;
+    move-result-object v0
+    invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     .line 1707
     const-string v3, "\u062d\u0631\u0643\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629 (\u062a\u064f\u0637\u0628\u064e\u0651\u0642 \u0639\u0646\u062f \u0625\u0639\u0627\u062f\u0629 \u0641\u062a\u062d \u0627\u0644\u062a\u0637\u0628\u064a\u0642)"
