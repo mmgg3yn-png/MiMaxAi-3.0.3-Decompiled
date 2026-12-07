@@ -11064,6 +11064,46 @@
     move-result-object v0
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
+    const-string v0, "FreeLLMAPI Gateway URL (full /v1/chat/completions URL)"
+    const-string v1, "freeApiUrl"
+    const-string v2, ""
+    invoke-static {v1, v2}, Lcom/mimax/ai/Store;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+    move-object v4, p0
+    move-object v5, p1
+    move-object v6, v0
+    move-object v7, v3
+    const/4 v8, 0x0
+    const/4 v0, 0x1
+    invoke-virtual/range {v4 .. v8}, Lcom/mimax/ai/MainActivity;->field(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ZZ)Landroid/widget/EditText;
+    move-result-object v0
+    new-instance v1, Lcom/mimax/ai/MainActivity$FreeApiWatcher;
+    const-string v2, "freeApiUrl"
+    invoke-direct {v1, v2}, Lcom/mimax/ai/MainActivity$FreeApiWatcher;-><init>(Ljava/lang/String;)V
+    invoke-virtual {p0, v1}, Lcom/mimax/ai/MainActivity;->watcher(Lcom/mimax/ai/MainActivity$Txt;)Landroid/text/TextWatcher;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
+    const-string v0, "FreeLLMAPI model (auto or auto:profile)"
+    const-string v1, "freeApiModel"
+    const-string v2, "auto"
+    invoke-static {v1, v2}, Lcom/mimax/ai/Store;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+    move-object v4, p0
+    move-object v5, p1
+    move-object v6, v0
+    move-object v7, v3
+    const/4 v8, 0x0
+    const/4 v0, 0x1
+    invoke-virtual/range {v4 .. v8}, Lcom/mimax/ai/MainActivity;->field(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ZZ)Landroid/widget/EditText;
+    move-result-object v0
+    new-instance v1, Lcom/mimax/ai/MainActivity$FreeApiWatcher;
+    const-string v2, "freeApiModel"
+    invoke-direct {v1, v2}, Lcom/mimax/ai/MainActivity$FreeApiWatcher;-><init>(Ljava/lang/String;)V
+    invoke-virtual {p0, v1}, Lcom/mimax/ai/MainActivity;->watcher(Lcom/mimax/ai/MainActivity$Txt;)Landroid/text/TextWatcher;
+    move-result-object v1
+    invoke-virtual {v0, v1}, Landroid/widget/EditText;->addTextChangedListener(Landroid/text/TextWatcher;)V
+
     .line 1707
     const-string v3, "\u062d\u0631\u0643\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629 (\u062a\u064f\u0637\u0628\u064e\u0651\u0642 \u0639\u0646\u062f \u0625\u0639\u0627\u062f\u0629 \u0641\u062a\u062d \u0627\u0644\u062a\u0637\u0628\u064a\u0642)"
 
