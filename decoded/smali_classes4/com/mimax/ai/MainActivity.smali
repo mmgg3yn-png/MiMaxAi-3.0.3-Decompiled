@@ -10715,7 +10715,7 @@
 .end method
 
 .method pAi(Landroid/widget/LinearLayout;)V
-    .locals 9
+    .locals 10
     .param p1, "p"    # Landroid/widget/LinearLayout;
 
     .line 1666
@@ -11074,8 +11074,8 @@
     move-object v6, v0
     move-object v7, v3
     const/4 v8, 0x0
-    const/4 v0, 0x1
-    invoke-virtual/range {v4 .. v8}, Lcom/mimax/ai/MainActivity;->field(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ZZ)Landroid/widget/EditText;
+    const/4 v9, 0x1
+    invoke-virtual/range {v4 .. v9}, Lcom/mimax/ai/MainActivity;->field(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;ZZ)Landroid/widget/EditText;
     move-result-object v0
     new-instance v1, Lcom/mimax/ai/MainActivity$FreeApiWatcher;
     const-string v2, "freeApiUrl"
