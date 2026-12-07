@@ -1247,6 +1247,26 @@
         }
     .end annotation
 
+    const-string v0, "freellmapi"
+    const/4 v1, 0x0
+    invoke-static {v0, v1}, Lcom/mimax/ai/Store;->flag(Ljava/lang/String;Z)Z
+    move-result v0
+    if-eqz v0, :openrouter_key_info
+    invoke-static {}, Lcom/mimax/ai/Api;->models()Lorg/json/JSONArray;
+    move-result-object v1
+    new-instance v2, Ljava/lang/StringBuilder;
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+    const-string v3, "FreeLLMAPI gateway connected. Models available: "
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v2
+    invoke-virtual {v1}, Lorg/json/JSONArray;->length()I
+    move-result v3
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+    move-result-object v2
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result-object v0
+    return-object v0
+    :openrouter_key_info
     .line 138
     new-instance v0, Lorg/json/JSONObject;
 
@@ -1362,34 +1382,43 @@
 .end method
 
 .method public static models()Lorg/json/JSONArray;
-    .locals 3
+    .locals 4
     .annotation system Ldalvik/annotation/Throws;
-        value = {
-            Ljava/lang/Exception;
-        }
+        value = { Ljava/lang/Exception; }
     .end annotation
-
-    .line 146
-    new-instance v0, Lorg/json/JSONObject;
-
-    const-string v1, "https://openrouter.ai/api/v1/models"
-
-    const/4 v2, 0x0
-
-    invoke-static {v1, v2}, Lcom/mimax/ai/Api;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
+    const-string v0, "freellmapi"
+    const/4 v1, 0x0
+    invoke-static {v0, v1}, Lcom/mimax/ai/Store;->flag(Ljava/lang/String;Z)Z
+    move-result v0
+    if-eqz v0, :openrouter_models
+    invoke-static {}, Lcom/mimax/ai/FreeLlmRouter;->endpoint()Ljava/lang/String;
     move-result-object v1
-
+    const-string v2, "/chat/completions"
+    const-string v3, "/models"
+    invoke-virtual {v1, v2, v3}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+    move-result-object v1
+    invoke-static {}, Lcom/mimax/ai/Store;->key()Ljava/lang/String;
+    move-result-object v2
+    invoke-static {v1, v2}, Lcom/mimax/ai/Api;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    new-instance v0, Lorg/json/JSONObject;
     invoke-direct {v0, v1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
-
     const-string v1, "data"
-
     invoke-virtual {v0, v1}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
-
     move-result-object v0
-
     return-object v0
-.end method
+    :openrouter_models
+    new-instance v0, Lorg/json/JSONObject;
+    const-string v1, "https://openrouter.ai/api/v1/models"
+    const/4 v2, 0x0
+    invoke-static {v1, v2}, Lcom/mimax/ai/Api;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    invoke-direct {v0, v1}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    const-string v1, "data"
+    invoke-virtual {v0, v1}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    move-result-object v0
+    return-object v0
+.end methodd
 
 .method static readAll(Ljava/io/InputStream;)Ljava/lang/String;
     .locals 5
