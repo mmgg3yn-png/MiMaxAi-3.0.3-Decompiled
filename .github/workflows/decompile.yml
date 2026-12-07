@@ -3,7 +3,7 @@ name: Decompile MiMaxAi 3.0.3
 on:
   push:
     paths:
-      - 'app.apk'
+      - 'Mi_Max Ai_3.0.3.apk'
       - '.github/workflows/decompile.yml'
   workflow_dispatch:
 
@@ -27,14 +27,12 @@ jobs:
       - name: Install Apktool
         run: |
           curl -fsSL -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
-          printf '#!/usr/bin/env sh\nexec java -jar "$(dirname "$0")/apktool.jar" "$@"\n' > apktool
-          chmod +x apktool
 
       - name: Check input APK
-        run: test -s app.apk
+        run: test -s "Mi_Max Ai_3.0.3.apk"
 
       - name: Decode APK
-        run: java -jar apktool.jar d -f app.apk -o decoded
+        run: java -jar apktool.jar d -f "Mi_Max Ai_3.0.3.apk" -o decoded
 
       - name: Package decoded files
         run: zip -qr MiMaxAi-3.0.3-decoded.zip decoded
