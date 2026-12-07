@@ -1,0 +1,47 @@
+name: Decompile MiMaxAi 3.0.3
+
+on:
+  push:
+    paths:
+      - 'app.apk'
+      - '.github/workflows/decompile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  decompile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Apktool
+        run: |
+          curl -fsSL -o apktool.jar https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
+          printf '#!/usr/bin/env sh\nexec java -jar "$(dirname "$0")/apktool.jar" "$@"\n' > apktool
+          chmod +x apktool
+
+      - name: Check input APK
+        run: test -s app.apk
+
+      - name: Decode APK
+        run: java -jar apktool.jar d -f app.apk -o decoded
+
+      - name: Package decoded files
+        run: zip -qr MiMaxAi-3.0.3-decoded.zip decoded
+
+      - name: Upload decoded artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MiMaxAi-3.0.3-decoded
+          path: MiMaxAi-3.0.3-decoded.zip
+          retention-days: 14
