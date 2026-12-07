@@ -16,7 +16,9 @@ Run in Termux:
 
 ```bash
 pkg update
-pkg install -y git nodejs-lts
+pkg install -y git
+# If Node.js is not installed, install the Termux LTS package:
+# pkg install -y nodejs-lts
 ```
 
 Check:
