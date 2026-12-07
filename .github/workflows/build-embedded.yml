@@ -24,12 +24,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install Android build tools
         run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager "build-tools;35.0.0" "platforms;android-35"
+          SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" "build-tools;35.0.0" "platforms;android-35"
 
       - name: Install Apktool
         run: |
