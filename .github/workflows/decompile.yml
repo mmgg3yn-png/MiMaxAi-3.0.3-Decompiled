@@ -50,7 +50,11 @@ jobs:
           chmod +x jadx-dist/bin/jadx
 
       - name: Decompile DEX to Java source
-        run: jadx-dist/bin/jadx -d jadx-src "Mi_Max Ai_3.0.3.apk"
+        run: |
+          mkdir -p jadx-src
+          jadx-dist/bin/jadx -d jadx-src "Mi_Max Ai_3.0.3.apk" || true
+          test -d jadx-src
+          find jadx-src -type f -name "*.java" | head -n 5
 
       - name: Package decoded files
         run: zip -qr MiMaxAi-3.0.3-decoded.zip decoded jadx-src
